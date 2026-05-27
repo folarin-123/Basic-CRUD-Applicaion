@@ -18,9 +18,13 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true
     },
-},
-{    timestamps: true, versionKey: false}
-);
+
+    role: {
+        type: String,
+        enum: ['user', 'admin'],
+        default: 'user'
+    }
+}, { timestamps: true, versionKey: false });
 
 const User = mongoose.model('User', userSchema);
 
